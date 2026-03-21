@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "triage-e2e-playground"
+version = "0.1.0"
+description = "E2E playground for triage / reproduce testing"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+# So `from app.calc import ...` works when running `pytest -q` from repo root
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

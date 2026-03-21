@@ -18,5 +18,13 @@ This repository is intentionally small and imperfect. It is used to test:
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+# pyproject.toml sets pytest pythonpath so `app` imports resolve
+pytest -q
+```
+
+Optional editable install:
+
+```bash
+pip install -e ".[dev]"
 pytest -q
 ```
